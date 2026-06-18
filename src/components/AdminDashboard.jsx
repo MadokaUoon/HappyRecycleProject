@@ -6,20 +6,20 @@ function AdminDashboard() {
     {
       id: 'user_1',
       name: 'Player 1',
-      points: 145,
-      itemCount: { cigarette: 5, can: 8, bottle: 4, glass: 2, other: 10 },
+      points: 165,
+      itemCount: { cigarette: 5, can: 8, bottle: 4, glass: 2, other: 10, greeting: 2, monster: 1 },
     },
     {
       id: 'user_2',
       name: 'Player 2',
-      points: 128,
-      itemCount: { cigarette: 2, can: 10, bottle: 3, glass: 1, other: 5 },
+      points: 158,
+      itemCount: { cigarette: 2, can: 10, bottle: 3, glass: 1, other: 5, greeting: 1, monster: 2 },
     },
     {
       id: 'user_3',
       name: 'Player 3',
-      points: 92,
-      itemCount: { cigarette: 8, can: 5, bottle: 2, glass: 0, other: 15 },
+      points: 112,
+      itemCount: { cigarette: 8, can: 5, bottle: 2, glass: 0, other: 15, greeting: 3, monster: 0 },
     },
   ]);
 
@@ -40,6 +40,8 @@ function AdminDashboard() {
         bottle: 0,
         glass: 0,
         other: 0,
+        greeting: 0,
+        monster: 0,
       },
     };
 
@@ -73,13 +75,18 @@ function AdminDashboard() {
             <div className="stat-card">
               <span className="stat-label">拾ったゴミ総数</span>
               <span className="stat-value">
-                {Object.values(totalStats.totalItems).reduce((a, b) => a + b, 0)}
+                {Object.keys(totalStats.totalItems).reduce((sum, key) => {
+                  if (['cigarette', 'can', 'bottle', 'glass', 'other'].includes(key)) {
+                    return sum + totalStats.totalItems[key];
+                  }
+                  return sum;
+                }, 0)}
               </span>
             </div>
           </div>
 
           <div className="item-breakdown">
-            <h3>ゴミ種別集計</h3>
+            <h3>🗑️ ゴミ種別集計</h3>
             <div className="breakdown-list">
               <div className="breakdown-item">
                 <span>🚬 たばこ</span>
@@ -100,6 +107,20 @@ function AdminDashboard() {
               <div className="breakdown-item">
                 <span>📦 その他</span>
                 <span className="count">{totalStats.totalItems.other}</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="item-breakdown">
+            <h3>⭐ スペシャルアイテム集計</h3>
+            <div className="breakdown-list">
+              <div className="breakdown-item">
+                <span>👋 あいさつ</span>
+                <span className="count">{totalStats.totalItems.greeting}</span>
+              </div>
+              <div className="breakdown-item special-item">
+                <span>🎁 モンスター（宝探し）</span>
+                <span className="count">{totalStats.totalItems.monster}</span>
               </div>
             </div>
           </div>
@@ -136,11 +157,13 @@ function AdminDashboard() {
                 <th>順位</th>
                 <th>ユーザーID</th>
                 <th>ポイント</th>
-                <th>たばこ</th>
-                <th>缶</th>
-                <th>ペットボトル</th>
-                <th>ビン</th>
-                <th>その他</th>
+                <th>🚬</th>
+                <th>🥫</th>
+                <th>🍾</th>
+                <th>🫙</th>
+                <th>📦</th>
+                <th>👋</th>
+                <th>🎁</th>
               </tr>
             </thead>
             <tbody>
@@ -154,6 +177,8 @@ function AdminDashboard() {
                   <td>{participant.itemCount.bottle}</td>
                   <td>{participant.itemCount.glass}</td>
                   <td>{participant.itemCount.other}</td>
+                  <td>{participant.itemCount.greeting}</td>
+                  <td className="special-col">{participant.itemCount.monster}</td>
                 </tr>
               ))}
             </tbody>
