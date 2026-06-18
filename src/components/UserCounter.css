@@ -1,0 +1,141 @@
+.user-counter {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.counter-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  height: 100%;
+}
+
+.counter-section {
+  background: white;
+  border-radius: 15px;
+  padding: 25px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  overflow-y: auto;
+}
+
+.counter-header {
+  text-align: center;
+}
+
+.counter-header h2 {
+  font-size: 1.5rem;
+  color: #333;
+  margin-bottom: 5px;
+}
+
+.user-id {
+  color: #999;
+  font-size: 0.9rem;
+  font-family: monospace;
+}
+
+.counter-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.counter-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 15px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.counter-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+.counter-btn:active {
+  transform: translateY(0);
+}
+
+.counter-btn .emoji {
+  font-size: 2rem;
+  margin-bottom: 8px;
+}
+
+.counter-btn .label {
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+.counter-btn .count {
+  font-size: 1.2rem;
+  font-weight: bold;
+  margin-top: 5px;
+  background: rgba(255, 255, 255, 0.3);
+  padding: 3px 8px;
+  border-radius: 5px;
+}
+
+.counter-btn .points {
+  font-size: 0.8rem;
+  opacity: 0.9;
+}
+
+.reset-btn {
+  padding: 12px 20px;
+  background: #ff6b6b;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.reset-btn:hover {
+  background: #ff5252;
+  transform: scale(1.05);
+}
+
+.map-section {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+@media (max-width: 1200px) {
+  .counter-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .counter-buttons {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .counter-layout {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .counter-section {
+    padding: 15px;
+  }
+
+  .counter-buttons {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
