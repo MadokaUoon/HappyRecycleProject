@@ -15,6 +15,7 @@ app.use(cors());
 app.use(express.json());
 
 // ルート
+app.use('/api/teams', require('./routes/teams'));
 app.use('/api/participants', require('./routes/participants'));
 app.use('/api/scores', require('./routes/scores'));
 app.use('/api/locations', require('./routes/locations'));
